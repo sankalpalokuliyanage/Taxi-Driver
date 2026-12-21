@@ -57,3 +57,10 @@ class TabularAgent:
 class QLearningAgent(TabularAgent):
     def future_value(self, next_state, next_action=None):
         return max(self.q[next_state])
+
+
+class SARSAAgent(TabularAgent):
+    def future_value(self, next_state, next_action):
+        if next_action is None:
+            raise ValueError("SARSA needs the next action on nonterminal moves.")
+        return self.q[next_state][next_action]

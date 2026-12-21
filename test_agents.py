@@ -9,3 +9,13 @@ class AgentTests(unittest.TestCase):
         actions = [a.choose_action(241) for _ in range(100)]
         self.assertEqual(set(actions), set(range(6)))
         self.assertEqual(actions, [b.choose_action(0) for _ in actions])
+
+    def test_q_learning(self):
+        from agents import QLearningAgent
+        a = QLearningAgent(alpha=0.5, gamma=0.9)
+        a.q[2][3] = 10
+        a.update(1, 0, -1, 2, False, 1)
+        self.assertEqual(a.q[1][0], 4)
+        a.update(1, 0, 20, 2, True)
+        self.assertEqual(a.q[1][0], 12)
+        self.assertEqual(a.choose_action(2, explore=False), 3)

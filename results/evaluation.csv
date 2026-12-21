@@ -1,0 +1,4 @@
+agent,deliveries,trips,mean_return,mean_steps,illegal_pickups,illegal_dropoffs
+Random,12,300,-779.91,197.85,9694,9736
+Q-Learning,300,300,7.697,13.303,0,0
+SARSA,300,300,7.377,13.623,0,0
